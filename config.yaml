@@ -1,0 +1,17 @@
+channels:
+  - name: "Example Studio"
+    channel_id: "UC6pGDc4bFGD1_36IKv3FnYg"  # replace with a real channel ID
+    tone: cinematic          # hype | cinematic | minimal
+mode: auto                   # auto | manual
+max_age_hours: 200
+platforms:
+  discord: true
+  telegram: true
+shorts:
+  enabled: true
+ai:
+  max_retries: 1             # retries on malformed AI output
+  fallback_to_plain: true
+digest:
+  enabled: true
+  day: monday

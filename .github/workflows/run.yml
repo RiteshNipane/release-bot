@@ -1,0 +1,71 @@
+name: Release Bot
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview only (do not send messages or save state)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: release-bot-state
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Run bot
+        id: bot
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then
+            python -m bot run --dry-run
+          else
+            python -m bot run
+          fi
+      - name: Commit changed state
+        id: save
+        if: ${{ !cancelled() && (steps.bot.outcome == 'success' || steps.bot.outcome == 'failure') && inputs.dry_run != true }}
+        uses: ./.github/actions/save-state
+      - name: Add public repository metadata
+        if: ${{ !cancelled() && steps.save.outcome == 'success' }}
+        run: |
+          python -c 'import json, os; from pathlib import Path; Path("docs/repo.json").write_text(json.dumps({"url": "https://github.com/" + os.environ["GITHUB_REPOSITORY"]}))'
+      - name: Configure Pages
+        id: pages
+        if: ${{ !cancelled() && steps.save.outcome == 'success' }}
+        uses: actions/configure-pages@v5
+      - name: Upload static dashboard
+        id: upload
+        if: ${{ !cancelled() && steps.pages.outcome == 'success' }}
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Deploy dashboard
+        id: deployment
+        if: ${{ !cancelled() && steps.upload.outcome == 'success' }}
+        uses: actions/deploy-pages@v4

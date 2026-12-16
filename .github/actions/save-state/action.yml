@@ -1,0 +1,17 @@
+name: Save release state
+description: Commit only the known bot state and public history files
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        for file in data/posted.json data/pending.json data/shorts.json docs/history.json; do
+          if [ -f "$file" ]; then git add -- "$file"; fi
+        done
+        if ! git diff --cached --quiet; then
+          git config user.name 'release-bot[bot]'
+          git config user.email 'release-bot[bot]@users.noreply.github.com'
+          git commit -m 'Update release bot state [skip ci]'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+        fi

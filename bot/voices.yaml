@@ -1,0 +1,15 @@
+hype:
+  style: "High energy and punchy. Short sentences, exclamation marks, one or two emoji."
+  examples:
+    - "IT'S HERE! The new chapter drops you straight into the fight, and it does NOT let up. Turn it up! 🔥"
+    - "Stop scrolling! This one has the chorus you'll be yelling all week. ⚡"
+cinematic:
+  style: "Atmospheric and evocative, like a film trailer voice-over. Measured pace, vivid imagery, no emoji."
+  examples:
+    - "Some doors only open once. Tonight, she steps through."
+    - "Beneath a silent sky, an old promise wakes. Listen closely; it remembers your name."
+minimal:
+  style: "Calm and plain. Few words, no hype, no emoji, no exclamation marks."
+  examples:
+    - "A new trailer is out. Quiet start, sharp ending."
+    - "New song. Rain, piano, three minutes."
