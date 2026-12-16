@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "video_id": "VgBSt8WWS5I",
+    "title": "Amamiya Didn’t Need Backup | PSYREN",
+    "link": "https://www.youtube.com/watch?v=VgBSt8WWS5I",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "She stands alone against the encroaching shadows of a deadly game. Amamiya requires no reinforcement to prove her strength. Witness the unraveling of her fate in the latest episode of Psyren.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#PSYREN",
+      "#Anime",
+      "#Crunchyroll",
+      "#SakurakoAmamiya"
+    ],
+    "timestamp": "2026-12-16T19:22:58+00:00"
+  },
+  {
+    "video_id": "0dpcyJhgYrI",
+    "title": "Hien Vows Revenge | The Vermilion Mask",
+    "link": "https://www.youtube.com/shorts/0dpcyJhgYrI",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A sacred vow forged in blood demands a heavy price. Witness Hien’s descent into vengeance in this fleeting glimpse of a warrior’s path.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheVermilionMask",
+      "#Anime",
+      "#Crunchyroll",
+      "#Hien"
+    ],
+    "timestamp": "2026-12-16T19:23:01+00:00"
+  }
+]
