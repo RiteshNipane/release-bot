@@ -1,17 +1,188 @@
 # Release Bot
 
+**From a YouTube upload to a ready-to-share announcement — automatically.**
+
+Release Bot is a Python automation tool for film and music studios. It monitors YouTube channels, writes brand-aware announcements using AI, and delivers them to Discord and Telegram. An optional approval step gives the studio editorial control before anything is published.
+
+[![Tests](https://github.com/RiteshNipane/release-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/RiteshNipane/release-bot/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+
+[Release archive (GitHub Pages)](https://riteshnipane.github.io/release-bot/) · [GitHub Actions](https://github.com/RiteshNipane/release-bot/actions) · [Deployment guide](PHASE4_SETUP.md)
+
+> The archive link becomes available after the first successful Pages deployment.
+
 ## What it does
+
+- **Watch:** Monitor multiple YouTube channels through RSS, without a YouTube API key.
+- **Write:** Generate announcements and hashtags in hype, cinematic or minimal brand voices. Detect Shorts and use tailored prompts; fall back to plain announcements if AI fails.
+- **Deliver:** Send Discord embeds and Telegram messages. Preview exact payloads with dry-run, or require manual approval before sending.
+- **Remember:** Track processed video IDs, store pending drafts and maintain a public release archive.
+- **Measure:** Send a weekly digest ranked by views and likes using the YouTube Data API.
+- **Create:** Generate five title ideas, a description and hashtags for a song or film concept.
 
 ## Quick start
 
-## Config reference
+Requires Python 3.11+ and credentials for the services you want to use.
+
+```bash
+git clone https://github.com/RiteshNipane/release-bot.git
+cd release-bot
+python -m venv .venv
+```
+
+Activate the virtual environment (`.\.venv\Scripts\Activate.ps1` on Windows PowerShell, or `source .venv/bin/activate` on macOS/Linux), then:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+1. Copy `.env.example` to `.env` and fill in the relevant values below. Never commit `.env`.
+2. Edit `config.yaml`: use your channel's `UC...` ID (not its `@handle`), choose a tone and enable the destinations you have configured.
+3. Initialize state and preview the next eligible uploads:
+
+```bash
+python -m bot bootstrap
+python -m bot run --dry-run
+```
+
+Bootstrap marks current feed entries as already seen without sending announcements. A preview may report zero eligible videos until a new upload appears. The dry-run makes no posts and changes no state, but may call the AI provider.
+
+Once ready, run `python -m bot run` to process new uploads in the configured mode.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `python -m bot run --dry-run` | Preview new announcements without sending or saving |
+| `python -m bot run --mode auto` | Publish new eligible releases |
+| `python -m bot run --mode manual` | Send drafts to the admin channel |
+| `python -m bot bootstrap` | Mark current feed entries as processed |
+| `python -m bot pending` | List pending drafts |
+| `python -m bot approve ID` | Publish one stored draft |
+| `python -m bot approve --all` | Publish all pending drafts |
+| `python -m bot reject ID` | Discard a draft |
+| `python -m bot generate "monsoon love song" --tone cinematic` | Generate YouTube metadata ideas |
+| `python -m bot digest --dry-run` | Preview the weekly statistics digest |
+| `python -m bot digest` | Send the digest to enabled destinations |
+
+## Configuration
+
+```yaml
+channels:
+  - name: "Example Studio"
+    channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"  # replace with your channel ID
+    tone: cinematic
+mode: auto
+max_age_hours: 72
+platforms:
+  discord: true
+  telegram: true
+shorts:
+  enabled: true
+ai:
+  max_retries: 1
+  fallback_to_plain: true
+digest:
+  enabled: true
+  day: monday
+```
+
+| Setting | Purpose |
+| --- | --- |
+| `channels` | Channels to monitor; each has a name, ID and tone |
+| `mode` | `auto` or `manual`; overridable on the CLI |
+| `max_age_hours` | Ignore uploads older than this limit |
+| `platforms` | Enable Discord and/or Telegram |
+| `shorts.enabled` | Detect Shorts and apply distinct styling |
+| `ai.max_retries` | Retry malformed AI output |
+| `ai.fallback_to_plain` | Use a plain announcement if AI fails |
+| `digest` | Enable scheduled digest and choose its UTC weekday |
 
 ## Secrets
 
+Set these in `.env` locally and as repository secrets under **Settings → Secrets and variables → Actions** for GitHub-hosted execution.
+
+| Variable | Purpose |
+| --- | --- |
+| `AI_BASE_URL` | OpenAI-compatible API base URL, e.g. `https://api.openai.com/v1` |
+| `AI_API_KEY` | AI provider credential |
+| `AI_MODEL` | Provider model identifier |
+| `DISCORD_WEBHOOK_URL` | Public announcement destination |
+| `DISCORD_ADMIN_WEBHOOK_URL` | Separate private webhook for previews and failure alerts |
+| `TELEGRAM_BOT_TOKEN` | Telegram bot credential |
+| `TELEGRAM_CHAT_ID` | Target chat or channel ID |
+| `YOUTUBE_API_KEY` | YouTube Data API v3 key; required only for statistics |
+
+Enable only the platforms you have configured. Manual mode requires a separate admin Discord webhook. For Telegram channels, ensure the bot has permission to post.
+
 ## Architecture
 
-## Manual mode
+```mermaid
+flowchart TD
+    A[YouTube RSS] --> B[Feed watcher]
+    B --> C[Age filter and deduplication]
+    C --> D[Shorts detection]
+    D --> E[AI announcement or plain fallback]
+    E --> F{Delivery mode}
+    F -->|Auto| H[Discord and Telegram]
+    F -->|Manual| G[Admin preview and pending queue]
+    G -->|Approve| H
+    G -->|Reject| R[Discard draft]
+    H -->|Successful delivery| I[Posted state and history]
+    I --> J[GitHub Pages archive]
+    I --> K[Weekly statistics digest]
+    L[YouTube Data API] --> K
+```
 
-## Screenshots
+The bot uses a small set of dependencies (`requests`, `PyYAML`, `pytest`), an OpenAI-compatible HTTP client and JSON files instead of a database. The web archive is plain HTML, CSS and JavaScript, with no build step.
+
+## Manual approval
+
+```bash
+python -m bot run --mode manual
+python -m bot pending
+python -m bot approve ID
+# Or discard it:
+python -m bot reject ID
+```
+
+Replace `ID` with the short draft ID printed by `pending`. The draft is sent to the admin webhook and stored before approval; the approved post uses the stored payload rather than regenerating it. Rejected videos remain marked as processed so they are not queued again.
+
+On GitHub, set `mode: manual` in configuration and use **Actions → Approve release → Run workflow** with a pending ID or `all`.
+
+## Automation and dashboard
+
+| Workflow | Schedule / trigger |
+| --- | --- |
+| Release Bot | Every 20 minutes (UTC minutes 7, 27, 47), or manual dispatch |
+| Approve release | Manual dispatch |
+| Weekly release digest | Daily check at 09:17 UTC, sends on the configured weekday; manual dispatch available |
+| Tests | Pushes and pull requests |
+
+For deployment, add repository secrets, enable GitHub Pages with **GitHub Actions** as the source, and allow the default branch to receive bot state commits. Start with a remote dry-run before sending real announcements. See [the deployment guide](PHASE4_SETUP.md) for full steps.
+
+The release archive displays successful announcements with their tone, upload type and delivery destinations. To preview it locally:
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Open `http://localhost:8000`. A successful Phase 4 or later delivery is needed to populate the archive.
+
+## Testing and proof
+
+```bash
+python -m pytest -q
+```
+
+The Phase 4 test suite contains 63 tests covering feed processing, duplicate prevention, bootstrap, dry-run, AI fallback, approval, delivery, history and digest behavior. Network calls are mocked. The CI badge reports the repository's actual test status; live delivery and deployment should be verified separately.
+
+<!-- Add actual Discord / Telegram screenshots and a short screen recording here before submission. -->
 
 ## Limitations
+
+- RSS is a limited recent-upload feed; Shorts detection is best-effort, and scheduled Actions runs can be delayed.
+- A video is marked processed after at least one platform succeeds (or when queued). Partial delivery failures are alerted, not automatically replayed to every platform.
+- JSON state and shared workflow concurrency prevent ordinary repeat posting, but a crash or failed state push after sending can still cause duplicates. Do not run live local and remote jobs simultaneously; reconcile state before retrying a failed commit.
+- Public repositories expose pending drafts and announcement history. Use only public test material for this demo; confidential releases require private storage and access controls.
+- Digest counts are current lifetime views and likes for videos announced in the last seven days, not seven-day growth. History begins when logging is enabled; it does not backfill earlier posts.
