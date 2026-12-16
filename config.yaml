@@ -1,17 +1,38 @@
 channels:
-  - name: "Example Studio"
-    channel_id: "UC6pGDc4bFGD1_36IKv3FnYg"  # replace with a real channel ID
-    tone: cinematic          # hype | cinematic | minimal
-mode: auto                   # auto | manual
-max_age_hours: 200
+  - name: "Crunchyroll"
+    channel_id: "UC6pGDc4bFGD1_36IKv3FnYg"
+    tone: cinematic
+
+  - name: "Muse Asia"
+    channel_id: "UCGbshtvS9t-8CW11W7TooQg"
+    tone: cinematic
+
+  - name: "Ani-One Asia"
+    channel_id: "UC0wNSTMWIL3qaorLx0jie6A"
+    tone: hype
+
+  - name: "Netflix Anime"
+    channel_id: "UCBSs9x2KzSLhyyA9IKyt4YA"
+    tone: cinematic
+
+  - name: "My Demo Channel"
+    channel_id: "UCzvfniseDek46BuNPO_3Chw"
+    tone: minimal
+
+mode: auto
+max_age_hours: 72
+
 platforms:
   discord: true
   telegram: true
+
 shorts:
   enabled: true
+
 ai:
-  max_retries: 1             # retries on malformed AI output
+  max_retries: 1
   fallback_to_plain: true
+
 digest:
   enabled: true
   day: monday
