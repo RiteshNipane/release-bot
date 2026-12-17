@@ -683,5 +683,24 @@
       "#technology"
     ],
     "timestamp": "2026-12-17T17:36:02+00:00"
+  },
+  {
+    "video_id": "vy_62LtqR3I",
+    "title": "demo for the bot",
+    "link": "https://www.youtube.com/watch?v=vy_62LtqR3I",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "A demo for the bot is available. This is a full-length upload.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#demo",
+      "#bot",
+      "#fulllength"
+    ],
+    "timestamp": "2026-12-17T17:54:25+00:00"
   }
 ]
