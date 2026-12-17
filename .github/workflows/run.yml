@@ -68,6 +68,9 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+      - name: Allow artifact metadata to propagate
+        if: ${{ !cancelled() && steps.upload.outcome == 'success' }}
+        run: sleep 10
       - name: Deploy dashboard
         id: deployment
         if: ${{ !cancelled() && steps.upload.outcome == 'success' }}
