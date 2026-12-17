@@ -154,5 +154,25 @@
       "#NewAnime"
     ],
     "timestamp": "2026-12-17T07:35:32+00:00"
+  },
+  {
+    "video_id": "ZraN-QO77XE",
+    "title": "Morevna Project   Pepper&Carrot animated comic   Episode 6   The Potion Contest",
+    "link": "https://www.youtube.com/watch?v=ZraN-QO77XE",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "Episode six of the Pepper and Carrot animated series is now available. This installment follows the events of the potion contest.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#pepperandcarrot",
+      "#morevnaproject",
+      "#animation",
+      "#webcomic"
+    ],
+    "timestamp": "2026-12-17T08:00:50+00:00"
   }
 ]
