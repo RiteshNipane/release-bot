@@ -1,21 +1,5 @@
 channels:
-  - name: "Crunchyroll"
-    channel_id: "UC6pGDc4bFGD1_36IKv3FnYg"
-    tone: cinematic
-
-  - name: "Muse Asia"
-    channel_id: "UCGbshtvS9t-8CW11W7TooQg"
-    tone: cinematic
-
-  - name: "Ani-One Asia"
-    channel_id: "UC0wNSTMWIL3qaorLx0jie6A"
-    tone: hype
-
-  - name: "Netflix Anime"
-    channel_id: "UCBSs9x2KzSLhyyA9IKyt4YA"
-    tone: cinematic
-
-  - name: "Me"
+  - name: "R3X"
     channel_id: "UCzvfniseDek46BuNPO_3Chw"
     tone: minimal
 
