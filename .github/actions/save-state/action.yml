@@ -4,14 +4,55 @@ runs:
   using: composite
   steps:
     - shell: bash
+      env:
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       run: |
         set -euo pipefail
+        if [[ -z "$DEFAULT_BRANCH" || "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]]; then
+          echo '::error::State can only be saved to the default branch.'
+          exit 1
+        fi
+
         for file in data/posted.json data/pending.json data/shorts.json docs/history.json; do
           if [ -f "$file" ]; then git add -- "$file"; fi
         done
-        if ! git diff --cached --quiet; then
-          git config user.name 'release-bot[bot]'
-          git config user.email 'release-bot[bot]@users.noreply.github.com'
-          git commit -m 'Update release bot state [skip ci]'
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+        if git diff --cached --quiet; then
+          echo 'No state changes to commit.'
+          exit 0
         fi
+
+        git config user.name 'release-bot[bot]'
+        git config user.email 'release-bot[bot]@users.noreply.github.com'
+        git commit -m 'Update release bot state [skip ci]'
+
+        # One initial push plus at most three retries. Refresh before every push.
+        for attempt in 1 2 3 4; do
+          # actions/checkout uses a shallow clone by default. Obtain the history
+          # needed to rebase safely if another commit has landed in the meantime.
+          fetch_args=(--no-tags)
+          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+            fetch_args+=(--unshallow)
+          fi
+          if ! git fetch "${fetch_args[@]}" origin "refs/heads/$DEFAULT_BRANCH"; then
+            echo '::error::Could not fetch the latest default branch. Reconcile state before rerunning the bot.'
+            exit 1
+          fi
+          if ! git -c rebase.autoStash=false rebase FETCH_HEAD; then
+            if ! git rebase --abort; then
+              echo '::error::Could not abort the failed state rebase.'
+            fi
+            echo '::error::State rebase failed (possible conflict). No further pushes attempted. Reconcile state with delivered messages before rerunning.'
+            exit 1
+          fi
+          if git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"; then
+            echo "State saved on push attempt $attempt."
+            exit 0
+          fi
+          if [[ "$attempt" -lt 4 ]]; then
+            delay=$((2 ** attempt))
+            echo "::warning::State push attempt $attempt failed; retrying after ${delay}s."
+            sleep "$delay"
+          fi
+        done
+        echo '::error::State push failed after the initial attempt and three retries. Reconcile state with delivered messages before rerunning.'
+        exit 1
