@@ -38,5 +38,60 @@
       "#Hien"
     ],
     "timestamp": "2026-12-16T19:23:01+00:00"
+  },
+  {
+    "video_id": "lDIL-GB0LAw",
+    "title": "\"Gambling Is So Much Fun” | The World's Strongest Witch",
+    "link": "https://www.youtube.com/watch?v=lDIL-GB0LAw",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "The port town of Aquas teeters on the edge of ruin, yet the allure of the wager proves too tempting to resist. Lorna arrives amidst the chaos, where the stakes are high and the gods have already chosen their side. Let the games begin.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheWorldsStrongestWitch",
+      "#Anime",
+      "#Crunchyroll",
+      "#Lorna"
+    ],
+    "timestamp": "2026-12-17T01:08:19+00:00"
+  },
+  {
+    "video_id": "rwJRiDTUQvI",
+    "title": "\"I Summoned You Here To Kill Me\" | Magic Knight Rayearth",
+    "link": "https://www.youtube.com/watch?v=rwJRiDTUQvI",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "New video: \"I Summoned You Here To Kill Me\" | Magic Knight Rayearth https://www.youtube.com/watch?v=rwJRiDTUQvI",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": true,
+    "hashtags": [],
+    "timestamp": "2026-12-17T01:08:21+00:00"
+  },
+  {
+    "video_id": "Gr_1cRCN-gg",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/shorts/Gr_1cRCN-gg",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A promise burns beneath the night as a new fate ignites. Witness the first flickering light of Firefly Wedding in this brief look at what awaits.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-17T01:08:27+00:00"
   }
 ]
