@@ -7,7 +7,7 @@ Release Bot is a Python automation tool for film and music studios. It monitors 
 [![Tests](https://github.com/RiteshNipane/release-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/RiteshNipane/release-bot/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 
-[Live dashboard (Vercel)](https://release-bot-docs.vercel.app/) · [Release archive (GitHub Pages)](https://riteshnipane.github.io/release-bot/) · [GitHub Actions](https://github.com/RiteshNipane/release-bot/actions) · [Deployment guide](PHASE4_SETUP.md)
+[Live dashboard (Vercel)](https://release-bot-docs.vercel.app/) · [Release archive (GitHub Pages)](https://riteshnipane.github.io/release-bot/) · [GitHub Actions](https://github.com/RiteshNipane/release-bot/actions) · [Deployment guide](DEPLOY.md)
 
 The screenshots below show actual demo announcements from the deployed bot.
 
@@ -30,24 +30,46 @@ cd release-bot
 python -m venv .venv
 ```
 
-Activate the virtual environment (`.\.venv\Scripts\Activate.ps1` on Windows PowerShell, or `source .venv/bin/activate` on macOS/Linux), then:
+Activate the virtual environment and create your local environment file:
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+cp .env.example .env
+```
+
+Only copy the example if `.env` does not already exist. If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` instead of `python` in the commands below.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-1. Copy `.env.example` to `.env` and fill in the relevant values below. Never commit `.env`.
-2. Edit `config.yaml`: use your channel's `UC...` ID (not its `@handle`), choose a tone and enable the destinations you have configured.
-3. Initialize state and preview the next eligible uploads:
+1. Fill in `.env` with the AI and delivery credentials listed below. Never commit it. The core watcher does not need a YouTube API key.
+2. Edit `config.yaml`: use your channel's `UC...` ID (not its `@handle`), choose a tone, and enable only your configured test destinations. Keep `mode: auto` for the first test.
+3. For a new, independent installation, initialize the watched channels and preview:
 
 ```bash
 python -m bot bootstrap
 python -m bot run --dry-run
 ```
 
-Bootstrap marks current feed entries as already seen without sending announcements. A preview may report zero eligible videos until a new upload appears. The dry-run makes no posts and changes no state, but may call the AI provider.
+Bootstrap marks current feed entries as processed without sending announcements. It does not clear existing history or posted IDs. A preview may show zero eligible uploads immediately after bootstrap. Publish a new public test video, allow it to appear in the RSS feed, and repeat the dry-run to see its proposed payloads. A dry-run sends nothing and changes no state, but may use AI quota.
 
-Once ready, run `python -m bot run` to process new uploads in the configured mode.
+Once the preview is correct, run `python -m bot run --mode auto` to deliver it to your test destinations. Running again should skip that video. To try the AI layer independently of new uploads:
+
+```bash
+python -m bot generate "monsoon love song" --tone cinematic
+```
+
+Do not run live local posting against the same channels and destinations while the GitHub-hosted bot is active. For an existing deployment, synchronize and retain its state rather than reinitializing it. See [DEPLOY.md](DEPLOY.md).
 
 ## Commands
 
@@ -94,7 +116,7 @@ digest:
 | `max_age_hours` | Ignore uploads older than this limit |
 | `platforms` | Enable Discord and/or Telegram |
 | `shorts.enabled` | Detect Shorts and apply distinct styling |
-| `ai.max_retries` | Retry malformed AI output |
+| `ai.max_retries` | Malformed-output retries (0–2), within each provider’s shared retry budget |
 | `ai.fallback_to_plain` | Use a plain announcement if AI fails |
 | `digest` | Enable scheduled digest and choose its UTC weekday |
 
@@ -122,7 +144,7 @@ Enable only the platforms you have configured. Manual mode requires a separate a
 
 Configure all three `AI_BACKUP_*` variables in your local `.env` and in GitHub Actions repository secrets to enable an independent backup. Leave all three unset to use only the primary provider. No new Python packages or YAML changes are required.
 
-The primary is always tried first. If it fails (e.g. exhausted HTTP retries, rate limits, invalid credentials, unavailable endpoint or malformed responses after validation retries), the same prompt is sent to the backup. Both announcement generation and the idea generator share this behavior. The backup has its own JSON validation retries. If both providers fail, announcements retain the existing plain-text fallback (when enabled) and admin alert; the idea generator reports an error. A recovered backup response is still AI-generated, so `ai_fallback` remains `false`. Provider switching and recovery are visible in logs, without printing credentials. Successful recovery does not send a separate admin alert.
+The primary is always tried first. If it fails (e.g. exhausted HTTP retries, rate limits, invalid credentials, unavailable endpoint or malformed responses after validation retries), the same prompt is sent to the backup. Both announcement generation and the idea generator share this behavior. Each provider has at most one initial request and two retries in total, shared between HTTP and output validation retries. Ordinary HTTP requests have a 15-second timeout; AI requests use 60 seconds. POST delivery retries are restricted to connection timeouts and HTTP 429, and redirects are not followed. If both providers fail, announcements retain the existing plain-text fallback (when enabled) and admin alert; the idea generator reports an error. A recovered backup response is still AI-generated, so `ai_fallback` remains `false`. Provider switching and recovery are visible in logs, without printing credentials. Successful recovery does not send a separate admin alert.
 
 Use a distinct provider with its own quota for real redundancy. Both providers may receive public video metadata or the topic supplied to the idea generator. Do not send sensitive data to an unapproved provider. Each provider has its own rate limits, costs and availability.
 
@@ -163,7 +185,7 @@ python -m bot reject ID
 
 Replace `ID` with the short draft ID printed by `pending`. The draft is sent to the admin webhook and stored before approval; the approved post uses the stored payload rather than regenerating it. Rejected videos remain marked as processed so they are not queued again.
 
-On GitHub, set `mode: manual` in configuration and use **Actions → Approve release → Run workflow** with a pending ID or `all`.
+On GitHub, commit `mode: manual`, run **Release Bot** without dry-run, then use **Actions → Approve release → Run workflow** with a pending ID or `all`. There is no remote rejection workflow; use the local `reject` command against synchronized state with hosted posting paused, then commit the updated state. Approving uses the destinations stored in the draft and requires their current credentials.
 
 ## Automation and dashboard
 
@@ -174,7 +196,9 @@ On GitHub, set `mode: manual` in configuration and use **Actions → Approve rel
 | Weekly release digest | Daily check at 09:17 UTC, sends on the configured weekday; manual dispatch available |
 | Tests | Pushes and pull requests |
 
-For deployment, add repository secrets, enable GitHub Pages with **GitHub Actions** as the source, and allow the default branch to receive bot state commits. Start with a remote dry-run before sending real announcements. See [the deployment guide](PHASE4_SETUP.md) for full steps.
+For deployment, add repository secrets, enable GitHub Pages with **GitHub Actions** as the source, and allow the default branch to receive bot state commits. Start with a remote dry-run before sending real announcements. See [the deployment guide](DEPLOY.md) for full steps.
+
+The release and approval workflows commit state, rebase on the latest default branch, retry a failed push up to three times after the initial attempt, and abort on rebase failure without force-pushing. The static archive is deployed directly to GitHub Pages after a successful save. Vercel is an optional additional host; verify that it redeploys on automated commits.
 
 The release archive displays successful announcements with their tone, upload type and delivery destinations. To preview it locally:
 
@@ -182,7 +206,7 @@ The release archive displays successful announcements with their tone, upload ty
 python -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000`. A successful Phase 4 or later delivery is needed to populate the archive.
+Open `http://localhost:8000`. New entries appear after successful delivery or approval; bootstrap and previews do not add history.
 
 ## Testing and proof
 
@@ -190,7 +214,7 @@ Open `http://localhost:8000`. A successful Phase 4 or later delivery is needed t
 python -m pytest -q
 ```
 
-The test suite contains 77 tests covering feed processing, duplicate prevention, bootstrap, dry-run, AI provider failover, plain fallback, approval, delivery, history and digest behavior. Network calls are mocked. The CI badge reports the repository's actual test status; live delivery and deployment should be verified separately.
+The test suite contains 85 tests covering feed processing, duplicate prevention, bootstrap, dry-run, AI provider failover, plain fallback, approval, delivery, history, digest behavior and retry/redirect safety. Network calls are mocked. The CI badge reports the repository's actual test status; live delivery and deployment should be verified separately.
 
 ### Screenshots
 
@@ -215,6 +239,6 @@ Real screenshots from the deployed Release Bot, cropped to show the product and 
 - A backup provider adds resilience, not guaranteed availability; each failed generation can take longer because both providers have bounded retries.
 - RSS is a limited recent-upload feed; Shorts detection is best-effort, and scheduled Actions runs can be delayed.
 - A video is marked processed after at least one platform succeeds (or when queued). Partial delivery failures are alerted, not automatically replayed to every platform.
-- JSON state and shared workflow concurrency prevent ordinary repeat posting, but a crash or failed state push after sending can still cause duplicates. Do not run live local and remote jobs simultaneously; reconcile state before retrying a failed commit.
+- JSON state and shared workflow concurrency prevent ordinary repeat posting, but a crash, ambiguous delivery response or failed state push after sending can still cause duplicates. Exactly-once delivery is not guaranteed. Do not run live local and remote jobs simultaneously; reconcile state before retrying a failed commit.
 - Public repositories expose pending drafts and announcement history. Use only public test material for this demo; confidential releases require private storage and access controls.
 - Digest counts are current lifetime views and likes for videos announced in the last seven days, not seven-day growth. History begins when logging is enabled; it does not backfill earlier posts.
