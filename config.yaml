@@ -3,7 +3,7 @@ channels:
     channel_id: "UCzvfniseDek46BuNPO_3Chw"
     tone: minimal
 
-mode: auto
+mode: manual
 max_age_hours: 72
 
 platforms:
