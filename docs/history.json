@@ -628,5 +628,25 @@
       "#Crunchyroll"
     ],
     "timestamp": "2026-12-17T14:40:49+00:00"
+  },
+  {
+    "video_id": "DPI1qrVPER0",
+    "title": "Big Buck Bunny extract",
+    "link": "https://www.youtube.com/watch?v=DPI1qrVPER0",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "An extract from the short film Big Buck Bunny is now available. This segment highlights the character in his environment.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#bigbuckbunny",
+      "#animation",
+      "#shortfilm",
+      "#blender"
+    ],
+    "timestamp": "2026-12-17T15:18:40+00:00"
   }
 ]
