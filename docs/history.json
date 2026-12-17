@@ -648,5 +648,20 @@
       "#blender"
     ],
     "timestamp": "2026-12-17T15:18:40+00:00"
+  },
+  {
+    "video_id": "vy_62LtqR3I",
+    "title": "demo for the bot",
+    "link": "https://www.youtube.com/watch?v=vy_62LtqR3I",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "New video: demo for the bot https://www.youtube.com/watch?v=vy_62LtqR3I",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": true,
+    "hashtags": [],
+    "timestamp": "2026-12-17T17:18:18+00:00"
   }
 ]
