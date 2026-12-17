@@ -93,5 +93,66 @@
       "#NewAnime"
     ],
     "timestamp": "2026-12-17T01:08:27+00:00"
+  },
+  {
+    "video_id": "um1cNxBABms",
+    "title": "Koichi Haimawari -Crawl to Hero- | My Hero Academia: Vigilantes",
+    "link": "https://www.youtube.com/watch?v=um1cNxBABms",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "A forgotten dream stirs within a quiet life, pulling a simple student into the shadows of a city that demands a savior. Witness the transformation of Koichi Haimawari as he leaves the ordinary behind to crawl toward the light of a hero. The vigilante path begins here.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#MyHeroAcademia",
+      "#MHA",
+      "#Vigilantes",
+      "#KoichiHaimawari",
+      "#Crunchyroll"
+    ],
+    "timestamp": "2026-12-17T07:35:19+00:00"
+  },
+  {
+    "video_id": "G8-D-0uxuVo",
+    "title": "《Firefly Wedding》 - Preview of Episode 11",
+    "link": "https://www.youtube.com/watch?v=G8-D-0uxuVo",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "The lanterns flicker as destiny draws its final breath. Witness the coming storm in this preview for the eleventh chapter of Firefly Wedding. The wedding vows are set to ignite on October 10th, 2026.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewEpisode"
+    ],
+    "timestamp": "2026-12-17T07:35:22+00:00"
+  },
+  {
+    "video_id": "Sw3-3pifJo4",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/shorts/Sw3-3pifJo4",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A ritual of light awakens in the shadows of a new vow. Witness the beginning of Firefly Wedding in this brief glimpse before the October premiere.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-17T07:35:32+00:00"
   }
 ]
