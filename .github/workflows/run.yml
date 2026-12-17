@@ -37,6 +37,9 @@ jobs:
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
+          AI_BACKUP_BASE_URL: ${{ secrets.AI_BACKUP_BASE_URL }}
+          AI_BACKUP_API_KEY: ${{ secrets.AI_BACKUP_API_KEY }}
+          AI_BACKUP_MODEL: ${{ secrets.AI_BACKUP_MODEL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

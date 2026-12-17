@@ -51,10 +51,11 @@ def _voice(tone: str) -> str:
     return f"Voice: {voice['style']}\nExamples of the voice (copy the style, not the words):\n{examples}"
 
 
-def _chat(messages: list[dict]) -> str:
-    base, key, model = (os.environ.get(n, "") for n in ("AI_BASE_URL", "AI_API_KEY", "AI_MODEL"))
+def _chat(messages: list[dict], prefix: str = "AI") -> str:
+    base, key, model = (os.environ.get(f"{prefix}_{suffix}", "").strip()
+                        for suffix in ("BASE_URL", "API_KEY", "MODEL"))
     if not (base and key and model):
-        raise AIError("set AI_BASE_URL, AI_API_KEY and AI_MODEL in .env")
+        raise AIError(f"set {prefix}_BASE_URL, {prefix}_API_KEY and {prefix}_MODEL")
     try:
         response = request("POST", f"{base.rstrip('/')}/chat/completions", timeout=AI_TIMEOUT,
                            headers={"Authorization": f"Bearer {key}"},
@@ -64,7 +65,9 @@ def _chat(messages: list[dict]) -> str:
         raise AIError(str(exc)) from None
     except (ValueError, KeyError, IndexError, TypeError):
         raise AIError("unexpected response from the AI endpoint") from None
-    return content or ""
+    if not isinstance(content, str):
+        raise AIError("unexpected AI content type")
+    return content
 
 
 def _parse(reply: str) -> dict:
@@ -92,14 +95,30 @@ def _hashtags(value: object) -> tuple[str, ...]:
 
 
 def _ask(system: str, user: str, validate, retries: int):
+    """Try primary, then optional backup; validate before returning either result."""
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-    for attempt in range(retries + 1):
-        reply = _chat(messages)
+    providers = [("AI", "primary")]
+    if any(os.environ.get(f"AI_BACKUP_{suffix}", "").strip()
+           for suffix in ("BASE_URL", "API_KEY", "MODEL")):
+        providers.append(("AI_BACKUP", "backup"))
+    for prefix, label in providers:
         try:
-            return validate(_parse(reply))
-        except ValueError as exc:
-            log.warning("Unusable AI output (attempt %d): %s", attempt + 1, exc)
-    raise AIError("AI output stayed malformed")
+            for attempt in range(retries + 1):
+                reply = _chat(messages, prefix)
+                try:
+                    result = validate(_parse(reply))
+                except ValueError:
+                    log.warning("Unusable %s AI output (attempt %d)", label, attempt + 1)
+                    continue
+                if label == "backup":
+                    log.info("Backup AI provider succeeded")
+                return result
+            raise AIError("AI output stayed malformed")
+        except AIError as exc:
+            log.warning("%s AI provider failed: %s", label.capitalize(), exc)
+            if label == "primary" and len(providers) == 2:
+                log.info("Switching to backup AI provider")
+    raise AIError("All configured AI providers failed")
 
 
 def announce(video: Video, tone: str, kind: str = "video", retries: int = 1) -> Announcement:

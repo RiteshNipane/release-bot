@@ -7,14 +7,14 @@ Release Bot is a Python automation tool for film and music studios. It monitors 
 [![Tests](https://github.com/RiteshNipane/release-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/RiteshNipane/release-bot/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 
-[Release archive (GitHub Pages)](https://riteshnipane.github.io/release-bot/) · [GitHub Actions](https://github.com/RiteshNipane/release-bot/actions) · [Deployment guide](PHASE4_SETUP.md)
+[Live dashboard (Vercel)](https://release-bot-docs.vercel.app/) · [Release archive (GitHub Pages)](https://riteshnipane.github.io/release-bot/) · [GitHub Actions](https://github.com/RiteshNipane/release-bot/actions) · [Deployment guide](PHASE4_SETUP.md)
 
-> The archive link becomes available after the first successful Pages deployment.
+The screenshots below show actual demo announcements from the deployed bot.
 
 ## What it does
 
 - **Watch:** Monitor multiple YouTube channels through RSS, without a YouTube API key.
-- **Write:** Generate announcements and hashtags in hype, cinematic or minimal brand voices. Detect Shorts and use tailored prompts; fall back to plain announcements if AI fails.
+- **Write:** Generate announcements and hashtags in hype, cinematic or minimal brand voices. Detect Shorts and use tailored prompts. If the primary AI provider fails, try an optional independent backup before falling back to plain announcements.
 - **Deliver:** Send Discord embeds and Telegram messages. Preview exact payloads with dry-run, or require manual approval before sending.
 - **Remember:** Track processed video IDs, store pending drafts and maintain a public release archive.
 - **Measure:** Send a weekly digest ranked by views and likes using the YouTube Data API.
@@ -107,6 +107,9 @@ Set these in `.env` locally and as repository secrets under **Settings → Secre
 | `AI_BASE_URL` | OpenAI-compatible API base URL, e.g. `https://api.openai.com/v1` |
 | `AI_API_KEY` | AI provider credential |
 | `AI_MODEL` | Provider model identifier |
+| `AI_BACKUP_BASE_URL` | Optional second OpenAI-compatible API base URL |
+| `AI_BACKUP_API_KEY` | Backup provider credential |
+| `AI_BACKUP_MODEL` | Backup model identifier |
 | `DISCORD_WEBHOOK_URL` | Public announcement destination |
 | `DISCORD_ADMIN_WEBHOOK_URL` | Separate private webhook for previews and failure alerts |
 | `TELEGRAM_BOT_TOKEN` | Telegram bot credential |
@@ -115,6 +118,14 @@ Set these in `.env` locally and as repository secrets under **Settings → Secre
 
 Enable only the platforms you have configured. Manual mode requires a separate admin Discord webhook. For Telegram channels, ensure the bot has permission to post.
 
+### Optional AI provider failover
+
+Configure all three `AI_BACKUP_*` variables in your local `.env` and in GitHub Actions repository secrets to enable an independent backup. Leave all three unset to use only the primary provider. No new Python packages or YAML changes are required.
+
+The primary is always tried first. If it fails (e.g. exhausted HTTP retries, rate limits, invalid credentials, unavailable endpoint or malformed responses after validation retries), the same prompt is sent to the backup. Both announcement generation and the idea generator share this behavior. The backup has its own JSON validation retries. If both providers fail, announcements retain the existing plain-text fallback (when enabled) and admin alert; the idea generator reports an error. A recovered backup response is still AI-generated, so `ai_fallback` remains `false`. Provider switching and recovery are visible in logs, without printing credentials. Successful recovery does not send a separate admin alert.
+
+Use a distinct provider with its own quota for real redundancy. Both providers may receive public video metadata or the topic supplied to the idea generator. Do not send sensitive data to an unapproved provider. Each provider has its own rate limits, costs and availability.
+
 ## Architecture
 
 ```mermaid
@@ -122,8 +133,12 @@ flowchart TD
     A[YouTube RSS] --> B[Feed watcher]
     B --> C[Age filter and deduplication]
     C --> D[Shorts detection]
-    D --> E[AI announcement or plain fallback]
-    E --> F{Delivery mode}
+    D --> P[Primary AI provider]
+    P -->|Valid response| F{Delivery mode}
+    P -->|Failure| Q[Optional backup AI provider]
+    Q -->|Valid response| F
+    Q -->|Unavailable or failed| E[Plain fallback if enabled]
+    E --> F
     F -->|Auto| H[Discord and Telegram]
     F -->|Manual| G[Admin preview and pending queue]
     G -->|Approve| H
@@ -175,12 +190,29 @@ Open `http://localhost:8000`. A successful Phase 4 or later delivery is needed t
 python -m pytest -q
 ```
 
-The Phase 4 test suite contains 63 tests covering feed processing, duplicate prevention, bootstrap, dry-run, AI fallback, approval, delivery, history and digest behavior. Network calls are mocked. The CI badge reports the repository's actual test status; live delivery and deployment should be verified separately.
+The test suite contains 77 tests covering feed processing, duplicate prevention, bootstrap, dry-run, AI provider failover, plain fallback, approval, delivery, history and digest behavior. Network calls are mocked. The CI badge reports the repository's actual test status; live delivery and deployment should be verified separately.
 
-<!-- Add actual Discord / Telegram screenshots and a short screen recording here before submission. -->
+### Screenshots
+
+Real screenshots from the deployed Release Bot, cropped to show the product and exclude unrelated conversations and browser details.
+
+**Live release archive — Vercel**
+
+![Release Bot dashboard displaying release counts and announcement cards](screenshots/release-dashboard.webp)
+
+**Discord delivery — full videos and Shorts**
+
+<img src="screenshots/discord-delivery.webp" alt="Discord release announcements with different colors for full videos and Shorts, thumbnails and hashtags" width="650">
+
+**Telegram delivery**
+
+<img src="screenshots/telegram-delivery.webp" alt="Formatted AI announcement in Telegram with a YouTube link and thumbnail preview" width="480">
+
+<!-- Add the actual walkthrough recording link here when ready. -->
 
 ## Limitations
 
+- A backup provider adds resilience, not guaranteed availability; each failed generation can take longer because both providers have bounded retries.
 - RSS is a limited recent-upload feed; Shorts detection is best-effort, and scheduled Actions runs can be delayed.
 - A video is marked processed after at least one platform succeeds (or when queued). Partial delivery failures are alerted, not automatically replayed to every platform.
 - JSON state and shared workflow concurrency prevent ordinary repeat posting, but a crash or failed state push after sending can still cause duplicates. Do not run live local and remote jobs simultaneously; reconcile state before retrying a failed commit.

@@ -11,9 +11,15 @@ VIDEO = Video("a", "Title", "", "https://youtu.be/a", "", datetime.now(timezone.
 GOOD = json.dumps({"announcement": "Out now.", "hashtags": ["#a", "b", "#c"]})
 
 
+@pytest.fixture(autouse=True)
+def no_backup(monkeypatch):
+    for suffix in ("BASE_URL", "API_KEY", "MODEL"):
+        monkeypatch.delenv(f"AI_BACKUP_{suffix}", raising=False)
+
+
 def replies(monkeypatch, *values):
     queue = list(values)
-    monkeypatch.setattr(ai, "_chat", lambda _: queue.pop(0))
+    monkeypatch.setattr(ai, "_chat", lambda *_: queue.pop(0))
 
 
 def test_retries_malformed_json(monkeypatch):
