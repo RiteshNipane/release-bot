@@ -663,5 +663,25 @@
     "ai_fallback": true,
     "hashtags": [],
     "timestamp": "2026-12-17T17:18:18+00:00"
+  },
+  {
+    "video_id": "vy_62LtqR3I",
+    "title": "demo for the bot",
+    "link": "https://www.youtube.com/watch?v=vy_62LtqR3I",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "A demonstration for the bot is now available. This video shows the core functionality of the system.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#demo",
+      "#bot",
+      "#software",
+      "#technology"
+    ],
+    "timestamp": "2026-12-17T17:36:02+00:00"
   }
 ]
