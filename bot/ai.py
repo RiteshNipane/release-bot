@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 from bot.feed import Video
-from bot.http import HttpError, request
+from bot.http import MAX_RETRIES, HttpError, RetryBudget, request
 
 log = logging.getLogger("bot.ai")
 VOICES = Path(__file__).with_name("voices.yaml")
@@ -51,13 +51,14 @@ def _voice(tone: str) -> str:
     return f"Voice: {voice['style']}\nExamples of the voice (copy the style, not the words):\n{examples}"
 
 
-def _chat(messages: list[dict], prefix: str = "AI") -> str:
+def _chat(messages: list[dict], prefix: str = "AI",
+          budget: RetryBudget | None = None) -> str:
     base, key, model = (os.environ.get(f"{prefix}_{suffix}", "").strip()
                         for suffix in ("BASE_URL", "API_KEY", "MODEL"))
     if not (base and key and model):
         raise AIError(f"set {prefix}_BASE_URL, {prefix}_API_KEY and {prefix}_MODEL")
     try:
-        response = request("POST", f"{base.rstrip('/')}/chat/completions", timeout=AI_TIMEOUT,
+        response = request("POST", f"{base.rstrip('/')}/chat/completions", timeout=AI_TIMEOUT, budget=budget,
                            headers={"Authorization": f"Bearer {key}"},
                            json={"model": model, "messages": messages})
         content = response.json()["choices"][0]["message"]["content"]
@@ -101,14 +102,18 @@ def _ask(system: str, user: str, validate, retries: int):
     if any(os.environ.get(f"AI_BACKUP_{suffix}", "").strip()
            for suffix in ("BASE_URL", "API_KEY", "MODEL")):
         providers.append(("AI_BACKUP", "backup"))
+    retries = min(max(0, retries), MAX_RETRIES)
     for prefix, label in providers:
+        budget = RetryBudget()
         try:
             for attempt in range(retries + 1):
-                reply = _chat(messages, prefix)
+                reply = _chat(messages, prefix, budget)
                 try:
                     result = validate(_parse(reply))
                 except ValueError:
                     log.warning("Unusable %s AI output (attempt %d)", label, attempt + 1)
+                    if attempt == retries or not budget.take():
+                        break
                     continue
                 if label == "backup":
                     log.info("Backup AI provider succeeded")

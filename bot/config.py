@@ -120,7 +120,7 @@ def load_config(path: Path) -> Config:
     check(discord or telegram, "enable at least one of platforms.discord or platforms.telegram")
     shorts_enabled = boolean(shorts, "enabled", "shorts.enabled")
     retries = ai.get("max_retries")
-    check(type(retries) is int and retries >= 0, "'ai.max_retries' must be a whole number, 0 or more")
+    check(type(retries) is int and 0 <= retries <= 2, "'ai.max_retries' must be a whole number from 0 to 2")
     fallback = boolean(ai, "fallback_to_plain", "ai.fallback_to_plain")
     digest_enabled = boolean(digest, "enabled", "digest.enabled")
     day = digest.get("day")

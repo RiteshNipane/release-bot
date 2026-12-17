@@ -94,12 +94,16 @@ def run(config: Config, webhook_url: str, dry_run: bool = False,
     cache_path = path.with_name("shorts.json")
     cache = state.load_cache(cache_path)
     sent = old = 0
+    attempted: set[str] = set()
     for video, channel in sorted(videos, key=lambda pair: pair[0].published):
-        if video.id in posted:
+        if video.id in posted or video.id in attempted:
             continue
         if video.published < cutoff:
             old += 1
             continue
+        # Overlapping channel entries must not replay a failed/uncertain delivery
+        # during the same run. Unconfirmed releases remain eligible next run.
+        attempted.add(video.id)
         kind = _kind(config, video, cache)
         if not dry_run:
             state.save_posted(cache, cache_path)
