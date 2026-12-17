@@ -2,7 +2,7 @@ name: Approve release
 on:
   workflow_dispatch:
     inputs:
-      id:
+      id: 0a1e1e22
         description: Pending draft ID (or all)
         required: true
         type: string
