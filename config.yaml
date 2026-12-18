@@ -1,9 +1,29 @@
 channels:
+  - name: "Crunchyroll"
+    channel_id: "UC6pGDc4bFGD1_36IKv3FnYg"
+    tone: hype
+
+  - name: "Muse Asia"
+    channel_id: "UCGbshtvS9t-8CW11W7TooQg"
+    tone: cinematic
+
+  - name: "Ani-One Asia"
+    channel_id: "UC0wNSTMWIL3qaorLx0jie6A"
+    tone: hype
+
+  - name: "Netflix Anime"
+    channel_id: "UCBSs9x2KzSLhyyA9IKyt4YA"
+    tone: cinematic
+
+  - name: "TOHO animation"
+    channel_id: "UC14Yc2Qv92DMuyNRlHvpo2Q"
+    tone: minimal
+    
   - name: "R3X"
     channel_id: "UCzvfniseDek46BuNPO_3Chw"
     tone: minimal
-
-mode: manual
+  
+mode: auto
 max_age_hours: 72
 
 platforms:
