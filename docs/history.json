@@ -2609,5 +2609,45 @@
       "#SoccerAnime"
     ],
     "timestamp": "2026-12-19T18:55:42+00:00"
+  },
+  {
+    "video_id": "HYn5RyDbpU8",
+    "title": "Red Flag or Green Flag? Yes",
+    "link": "https://www.youtube.com/shorts/HYn5RyDbpU8",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "Is it a red flag or a green flag? Find out in this intense look at Firefly Wedding! 💍",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#Crunchyroll",
+      "#Shorts"
+    ],
+    "timestamp": "2026-12-19T22:03:15+00:00"
+  },
+  {
+    "video_id": "k9Z7jt-MyHo",
+    "title": "Please Allow Me To Hold You Longer | Witch Love Potion!",
+    "link": "https://www.youtube.com/watch?v=k9Z7jt-MyHo",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "The heart-wrenching moment has arrived! Is the potion working, or is this all a dream? Don't miss episode 11 of this emotional journey. 🧪",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#HelloIAmAWitch",
+      "#Anime",
+      "#Crunchyroll",
+      "#RomanceAnime"
+    ],
+    "timestamp": "2026-12-19T22:03:17+00:00"
   }
 ]
