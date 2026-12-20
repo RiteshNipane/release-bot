@@ -3174,5 +3174,65 @@
       "#日本動畫"
     ],
     "timestamp": "2026-12-20T17:32:22+00:00"
+  },
+  {
+    "video_id": "tGifAar3Vnk",
+    "title": "The Ultimate Maidroid Got Even More Ultimate | Reborn as a Space Mercenary",
+    "link": "https://www.youtube.com/watch?v=tGifAar3Vnk",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "The ultimate Maidroid just leveled up! Episode 11 is live and Perfect Mei is bringing the drama with an iconic pose. You don't want to miss this action! 🤖",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RebornAsASpaceMercenary",
+      "#Anime",
+      "#Crunchyroll",
+      "#Maidroid"
+    ],
+    "timestamp": "2026-12-20T20:47:46+00:00"
+  },
+  {
+    "video_id": "F6HR_h4Vkn4",
+    "title": "Hiro Learns Elma Is in Love With Him",
+    "link": "https://www.youtube.com/shorts/F6HR_h4Vkn4",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "THE SECRET IS OUT! Hiro finally realizes Elma's true feelings in this quick clip. Watch it now! 🚀",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RebornAsASpaceMercenary",
+      "#Anime",
+      "#Crunchyroll",
+      "#HiroAndElma"
+    ],
+    "timestamp": "2026-12-20T20:47:49+00:00"
+  },
+  {
+    "video_id": "x_Lg9JYY3pM",
+    "title": "Is He Seriously Being Trained by Kids? | PSYREN",
+    "link": "https://www.youtube.com/watch?v=x_Lg9JYY3pM",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Ageha is hitting rock bottom! He's being trained by kids now in the latest episode of PSYREN. You won't believe how this deadly game turns the tables! 🎮",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#PSYREN",
+      "#Anime",
+      "#Crunchyroll",
+      "#Ageha"
+    ],
+    "timestamp": "2026-12-20T20:47:51+00:00"
   }
 ]
