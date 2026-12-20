@@ -2689,5 +2689,106 @@
       "#NewAnime"
     ],
     "timestamp": "2026-12-20T00:53:37+00:00"
+  },
+  {
+    "video_id": "c14cVARC7pI",
+    "title": "ミニチュアアニメ「ポップパップポルターズ」スタッフオーディオコメンタリー第5話",
+    "link": "https://www.youtube.com/watch?v=c14cVARC7pI",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "ミニチュアアニメ「ポップパップポルターズ」第5話のスタッフオーディオコメンタリーを公開しました。Mozu監督と制作スタッフによる撮影秘話を収録しています。本編映像とあわせてお楽しみください。",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ポップパップポルターズ",
+      "#ミニチュアアニメ",
+      "#コマ撮り",
+      "#Mozu"
+    ],
+    "timestamp": "2026-12-20T06:12:40+00:00"
+  },
+  {
+    "video_id": "uOzeiNsBN4g",
+    "title": "スペシャルアニメ「ハイキュー!! バケモノたちの行くところ」ティザーPV｜2027年試合開始！",
+    "link": "https://www.youtube.com/watch?v=uOzeiNsBN4g",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "Special anime Haikyuu: Where the Monsters Go teaser is released. The match between Fukurodani and Mujinazaka begins in 2027.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ハイキュー",
+      "#haikyuu",
+      "#バケモノたちの行くところ",
+      "#アニメ"
+    ],
+    "timestamp": "2026-12-20T06:12:42+00:00"
+  },
+  {
+    "video_id": "OmFlK0Y4UbE",
+    "title": "【Complete Series】Danganronpa 3: The End of Hope’s Peak High School – Despair Arc",
+    "link": "https://www.youtube.com/watch?v=OmFlK0Y4UbE",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "Before the world crumbled into the abyss, they were students searching for meaning within the hallowed halls of Hope's Peak. A fateful encounter ignites a chain of events that births the worst despair in human history. Witness the tragedy that brought an era to its end.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#Danganronpa",
+      "#HopesPeakAcademy",
+      "#Anime",
+      "#DespairArc"
+    ],
+    "timestamp": "2026-12-20T06:12:44+00:00"
+  },
+  {
+    "video_id": "S3iBRgoDH9g",
+    "title": "『劇場版ハイキュー!! VS 小さな巨人』ティザーPV｜2027年6月4日(金)公開！",
+    "link": "https://www.youtube.com/watch?v=S3iBRgoDH9g",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "劇場版ハイキュー!! VS 小さな巨人のティザーPVが公開されました。烏野高校と鴎台高校による準々決勝が始まります。2027年6月4日公開。",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ハイキュー",
+      "#劇場版ハイキュー",
+      "#小さな巨人",
+      "#バレーボール",
+      "#アニメ"
+    ],
+    "timestamp": "2026-12-20T06:12:45+00:00"
+  },
+  {
+    "video_id": "JKGj-xltJUk",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/watch?v=JKGj-xltJUk",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A flicker in the dark signals a vow sworn in shadow. Witness the first light of Firefly Wedding in this brief glimpse.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-20T06:12:48+00:00"
   }
 ]
