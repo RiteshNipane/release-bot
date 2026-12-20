@@ -2649,5 +2649,45 @@
       "#RomanceAnime"
     ],
     "timestamp": "2026-12-19T22:03:17+00:00"
+  },
+  {
+    "video_id": "8uDjTunNVtw",
+    "title": "\"I Wish That Was Me\" | Romelia War Chronicle",
+    "link": "https://www.youtube.com/watch?v=8uDjTunNVtw",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Romelia is proving she’s the perfect mix of cute and strong in episode 12! Witness her epic fight to restore the kingdom after a brutal betrayal. You do not want to miss this! ⚔️",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RomeliaWarChronicle",
+      "#Anime",
+      "#Crunchyroll",
+      "#Romelia"
+    ],
+    "timestamp": "2026-12-20T00:53:34+00:00"
+  },
+  {
+    "video_id": "PHIuhC865h0",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/shorts/PHIuhC865h0",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A ritual of light awakens in the shadows. Witness the beginning of the Firefly Wedding in this brief glimpse.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-20T00:53:37+00:00"
   }
 ]
