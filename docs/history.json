@@ -3234,5 +3234,45 @@
       "#Ageha"
     ],
     "timestamp": "2026-12-20T20:47:51+00:00"
+  },
+  {
+    "video_id": "iQR6ayjzrak",
+    "title": "Now THIS is a Holiday Blockbuster | Uncle's Obsession with Cute Things",
+    "link": "https://www.youtube.com/watch?v=iQR6ayjzrak",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "The holiday blockbuster you need is finally here! Catch the hilarious Episode 12 of Uncle's Obsession with Cute Things and see Oji's secret side in action. It's the heartwarming comedy of the century! 🍿",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#UnclesObsessionWithCuteThings",
+      "#Anime",
+      "#Crunchyroll",
+      "#ComedyAnime"
+    ],
+    "timestamp": "2026-12-21T00:22:09+00:00"
+  },
+  {
+    "video_id": "rtCuhbwPSRA",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/shorts/rtCuhbwPSRA",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A ritual of light awakens in the shadows. Witness the beginning of Firefly Wedding in this fleeting glimpse.",
+    "platforms": [
+      "discord",
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#ComingSoon"
+    ],
+    "timestamp": "2026-12-21T00:22:12+00:00"
   }
 ]
