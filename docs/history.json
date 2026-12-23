@@ -5474,5 +5474,62 @@
       "#NewAnime"
     ],
     "timestamp": "2026-12-23T17:38:10+00:00"
+  },
+  {
+    "video_id": "9uAqB6fFYIk",
+    "title": "Sekiro: No Defeat | Official Trailer 3 | Crunchyroll",
+    "link": "https://www.youtube.com/watch?v=9uAqB6fFYIk",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "The wait is almost over! Sekiro: No Defeat brings the Sengoku era to Crunchyroll starting January 6th. Prepare for an epic fight to restore balance! ❄️",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#Sekiro",
+      "#Anime",
+      "#Crunchyroll",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-23T22:16:54+00:00"
+  },
+  {
+    "video_id": "ZThJkeDqq8E",
+    "title": "Why Is Everyone Smiling So Aggressively?!",
+    "link": "https://www.youtube.com/shorts/ZThJkeDqq8E",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "Think you can handle space combat and the ultimate upgrade? Watch this quick breakdown of Reborn as a Space Mercenary now! 🚀",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RebornAsASpaceMercenary",
+      "#Anime",
+      "#Crunchyroll",
+      "#SciFiAnime"
+    ],
+    "timestamp": "2026-12-23T22:16:57+00:00"
+  },
+  {
+    "video_id": "Swdovq8CHfA",
+    "title": "I've Seen So Many Drawings of You on the Internet | The World's Strongest Witch",
+    "link": "https://www.youtube.com/watch?v=Swdovq8CHfA",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Lorna arrives in Aquas only to find the town on the brink of disaster! Catch episode 12 of The World's Strongest Witch right now to see how she handles this wild quest. It's time for some magic! 🪄",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheWorldsStrongestWitch",
+      "#Anime",
+      "#Crunchyroll",
+      "#Lorna"
+    ],
+    "timestamp": "2026-12-23T22:16:59+00:00"
   }
 ]
