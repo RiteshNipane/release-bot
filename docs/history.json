@@ -4792,5 +4792,62 @@
       "#MuseAsia"
     ],
     "timestamp": "2026-12-22T22:58:29+00:00"
+  },
+  {
+    "video_id": "XLhAT4DG_ZI",
+    "title": "《Magic Repo Man》Anime Highlight",
+    "link": "https://www.youtube.com/shorts/XLhAT4DG_ZI",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "Betrayed by his party, he finds a new path forged in magic and mystery. Witness the legend begin in this sixty-second preview.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#MagicRepoMan",
+      "#AnimeHighlight",
+      "#NewAnime",
+      "#MuseAsia"
+    ],
+    "timestamp": "2026-12-23T03:17:10+00:00"
+  },
+  {
+    "video_id": "GwfnxnXLd5E",
+    "title": "ミニチュアアニメ「ポップパップポルターズ」スタッフオーディオコメンタリー第8話",
+    "link": "https://www.youtube.com/watch?v=GwfnxnXLd5E",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "ミニチュアアニメ「ポップパップポルターズ」第8話のスタッフオーディオコメンタリーを公開しました。Mozu監督と制作スタッフが、制作の裏側を語ります。",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ポップパップポルターズ",
+      "#ミニチュア",
+      "#コマ撮り",
+      "#Mozu"
+    ],
+    "timestamp": "2026-12-23T03:17:13+00:00"
+  },
+  {
+    "video_id": "nRUjFcg5Ka8",
+    "title": "【Hindi Dub】【Complete Series】 Attack on Titan (S3)",
+    "link": "https://www.youtube.com/watch?v=nRUjFcg5Ka8",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "The walls hold secrets that demand blood, and the truth is finally within reach. Witness the complete third season of Attack on Titan, now presented in Hindi. The journey to reclaim humanity begins here.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#AttackOnTitan",
+      "#Anime",
+      "#HindiDub",
+      "#MuseAsia"
+    ],
+    "timestamp": "2026-12-23T03:17:14+00:00"
   }
 ]
