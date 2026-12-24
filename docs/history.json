@@ -6353,5 +6353,62 @@
       "#NewEpisode"
     ],
     "timestamp": "2026-12-24T17:25:48+00:00"
+  },
+  {
+    "video_id": "Sn-wO--4a8I",
+    "title": "Her First Date Ever | Witch Love Potion!",
+    "link": "https://www.youtube.com/watch?v=Sn-wO--4a8I",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "It's the date of a lifetime! Rose faces the ultimate test of her heart in this brand new episode. Can she handle the heartbreak while brewing his potion? 🧪",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#HelloIAmAWitch",
+      "#Anime",
+      "#Crunchyroll",
+      "#RomanceAnime"
+    ],
+    "timestamp": "2026-12-24T22:07:52+00:00"
+  },
+  {
+    "video_id": "muai6gATy-s",
+    "title": "Rescue Mission Accepted",
+    "link": "https://www.youtube.com/shorts/muai6gATy-s",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "Peru is on a deadly mission to destroy every cursed mask! Catch this intense journey in under a minute. 🎭",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheVermilionMask",
+      "#Anime",
+      "#Crunchyroll",
+      "#ActionAnime"
+    ],
+    "timestamp": "2026-12-24T22:07:55+00:00"
+  },
+  {
+    "video_id": "9kbNoQBR2Vs",
+    "title": "From Almost Drowning to Being Worshipped | A Tale of the Secret Saint",
+    "link": "https://www.youtube.com/watch?v=9kbNoQBR2Vs",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Fia is back and the stakes have never been higher! Watch the legendary Saint reclaim her power in the explosive new episode of A Tale of the Secret Saint. You won't want to miss this transformation! ⚔️",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ATaleoftheSecretSaint",
+      "#Anime",
+      "#Crunchyroll",
+      "#Fia"
+    ],
+    "timestamp": "2026-12-24T22:07:56+00:00"
   }
 ]
