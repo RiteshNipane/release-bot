@@ -5531,5 +5531,63 @@
       "#Lorna"
     ],
     "timestamp": "2026-12-23T22:16:59+00:00"
+  },
+  {
+    "video_id": "bKVWoITDRIQ",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/watch?v=bKVWoITDRIQ",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A promise forged in light ignites this October. Witness the beginning of the firefly wedding in this brief glimpse.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-24T02:52:29+00:00"
+  },
+  {
+    "video_id": "fFuKjUCCtwQ",
+    "title": "《Magic Repo Man》Anime Highlight",
+    "link": "https://www.youtube.com/watch?v=fFuKjUCCtwQ",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "Betrayed by his party, he finds a new path forged in shadows and spectral whimsy. A tiny sprite becomes his guide, and together they reclaim the magic that was stolen. The journey to become the strongest begins this October.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#MagicRepoMan",
+      "#AnimeHighlight",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-24T02:52:30+00:00"
+  },
+  {
+    "video_id": "0i3llQw4KFM",
+    "title": "ミニチュアアニメ「ポップパップポルターズ」スタッフオーディオコメンタリー第9話",
+    "link": "https://www.youtube.com/watch?v=0i3llQw4KFM",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "ミニチュアアニメ「ポップパップポルターズ」の第9話スタッフオーディオコメンタリーを公開しました。監督のMozu氏らが制作の裏側を語ります。本編とあわせてお楽しみください。",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ポップパップポルターズ",
+      "#ミニチュア",
+      "#コマ撮り",
+      "#Mozu",
+      "#オーディオコメンタリー"
+    ],
+    "timestamp": "2026-12-24T02:52:32+00:00"
   }
 ]
