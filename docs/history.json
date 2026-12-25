@@ -7074,5 +7074,43 @@
       "#SeasonFinale"
     ],
     "timestamp": "2026-12-25T16:54:45+00:00"
+  },
+  {
+    "video_id": "cWTExe-80ko",
+    "title": "That Time The Town Was Overrun By Slimes | The Laid-Off Cheat-Granting Mage",
+    "link": "https://www.youtube.com/watch?v=cWTExe-80ko",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "THE TOWN IS UNDER ATTACK! Rein faces the deadliest slimes yet in the final episode of The Laid-Off Cheat-Granting Mage. You do not want to miss this chaos! 🧪",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheLaidOffCheatGrantingMage",
+      "#Anime",
+      "#Crunchyroll",
+      "#Slimes"
+    ],
+    "timestamp": "2026-12-25T21:56:11+00:00"
+  },
+  {
+    "video_id": "R5WpBSPn0k4",
+    "title": "One Drink and She Tells You Her Life Story",
+    "link": "https://www.youtube.com/shorts/R5WpBSPn0k4",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "One drink is all it takes for the full life story! Catch this quick taste of Reborn as a Space Mercenary now. 🚀",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RebornAsASpaceMercenary",
+      "#Anime",
+      "#Crunchyroll",
+      "#Shorts"
+    ],
+    "timestamp": "2026-12-25T21:56:14+00:00"
   }
 ]
