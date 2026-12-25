@@ -6410,5 +6410,81 @@
       "#Fia"
     ],
     "timestamp": "2026-12-24T22:07:56+00:00"
+  },
+  {
+    "video_id": "oX7X6K7GbYM",
+    "title": "《Firefly Wedding》Anime Highlight",
+    "link": "https://www.youtube.com/shorts/oX7X6K7GbYM",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A ritual of light awakens in the gathering dark. Witness the first spark of the Firefly Wedding in this brief glimpse.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-25T02:42:19+00:00"
+  },
+  {
+    "video_id": "0tzu_IUFBcU",
+    "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』公開後PV｜大ヒット上映中！",
+    "link": "https://www.youtube.com/watch?v=0tzu_IUFBcU",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "劇場版『薬屋のひとりごと 亡妃の秘宝』の公開後PVが公開されました。親子の絆と事件の真相に迫る内容です。映画の内容が含まれているためご注意ください。",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#薬屋のひとりごと",
+      "#亡妃の秘宝",
+      "#アニメ",
+      "#劇場版"
+    ],
+    "timestamp": "2026-12-25T02:42:20+00:00"
+  },
+  {
+    "video_id": "N9MuDt4ziXY",
+    "title": "《Magic Repo Man》Anime Highlight",
+    "link": "https://www.youtube.com/watch?v=N9MuDt4ziXY",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "Cast aside by those he once called allies, he finds a new path forged in arcane mystery. A humble repo man and his ethereal companion rise to claim their place among the strongest. The journey begins as the magic awakens this October.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#MagicRepoMan",
+      "#Anime2026",
+      "#MuseAsia",
+      "#FantasyAnime"
+    ],
+    "timestamp": "2026-12-25T02:42:22+00:00"
+  },
+  {
+    "video_id": "PrGThdXMNwQ",
+    "title": "ミニチュアアニメ「ポップパップポルターズ」スタッフオーディオコメンタリー第10話",
+    "link": "https://www.youtube.com/watch?v=PrGThdXMNwQ",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "ミニチュアアニメ「ポップパップポルターズ」第10話のスタッフオーディオコメンタリーを公開しました。Mozu監督と制作スタッフが、舞台裏の秘話を語ります。",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ポップパップポルターズ",
+      "#ミニチュア",
+      "#コマ撮り",
+      "#Mozu"
+    ],
+    "timestamp": "2026-12-25T02:42:23+00:00"
   }
 ]
