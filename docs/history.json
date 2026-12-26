@@ -7841,5 +7841,62 @@
       "#NewAnime"
     ],
     "timestamp": "2026-12-26T15:40:51+00:00"
+  },
+  {
+    "video_id": "O8gGssJRPOw",
+    "title": "His Family Switched Up When They Saw His Bank Balance | Overgeared",
+    "link": "https://www.youtube.com/watch?v=O8gGssJRPOw",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "The tables have finally turned! Watch as Grid’s family reacts to his massive bank balance in the latest episode of Overgeared. You don't want to miss this major power move! 💰",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#Overgeared",
+      "#Anime",
+      "#Crunchyroll",
+      "#Grid"
+    ],
+    "timestamp": "2026-12-26T19:45:37+00:00"
+  },
+  {
+    "video_id": "dlxZ301AUbo",
+    "title": "Black Clover Season 2 Part 1 Finale Watch Party (LIMITED TIME) | Episodes 155-170",
+    "link": "https://www.youtube.com/watch?v=dlxZ301AUbo",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "THE WAIT IS OVER! Join the watch party for the epic Black Clover Season 2 Part 1 finale featuring episodes 155 through 170. This is a limited time event you do not want to miss! ⚡",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#BlackClover",
+      "#Anime",
+      "#Crunchyroll",
+      "#Asta"
+    ],
+    "timestamp": "2026-12-26T19:45:38+00:00"
+  },
+  {
+    "video_id": "260_GWVlLjk",
+    "title": "The Clown Wanted Her to Snap",
+    "link": "https://www.youtube.com/shorts/260_GWVlLjk",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "The clown is pushing her to the breaking point! Catch this intense moment from The Vermilion Mask in seconds. 🤡",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheVermilionMask",
+      "#Anime",
+      "#Crunchyroll",
+      "#Shorts"
+    ],
+    "timestamp": "2026-12-26T19:45:40+00:00"
   }
 ]
