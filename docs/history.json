@@ -7917,5 +7917,43 @@
       "#Premiere"
     ],
     "timestamp": "2026-12-26T23:09:08+00:00"
+  },
+  {
+    "video_id": "YgAfuuj8dCI",
+    "title": "《Magic Repo Man》Anime Highlight",
+    "link": "https://www.youtube.com/watch?v=YgAfuuj8dCI",
+    "kind": "video",
+    "tone": "cinematic",
+    "announcement": "Cast aside by those he once called allies, a journey toward absolute power begins with an unlikely companion. When the magic fades, a new contract is forged under the guidance of a support fairy. The premiere of Magic Repo Man arrives on October 4th, 2026.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#MagicRepoMan",
+      "#AnimePremiere",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-27T02:43:31+00:00"
+  },
+  {
+    "video_id": "ZJhxOSb_IVI",
+    "title": "ミニチュアアニメ「ポップパップポルターズ」スタッフオーディオコメンタリー第12話",
+    "link": "https://www.youtube.com/watch?v=ZJhxOSb_IVI",
+    "kind": "video",
+    "tone": "minimal",
+    "announcement": "ミニチュアアニメ「ポップパップポルターズ」第12話のスタッフオーディオコメンタリーを公開しました。監督のMozu氏と制作スタッフが、本作の制作秘話を振り返ります。本編を観ながらお聴きください。",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ポップパップポルターズ",
+      "#ミニチュアアニメ",
+      "#コマ撮り",
+      "#Mozu"
+    ],
+    "timestamp": "2026-12-27T02:43:33+00:00"
   }
 ]
