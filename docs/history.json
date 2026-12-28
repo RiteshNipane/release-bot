@@ -8414,5 +8414,63 @@
       "#Gen"
     ],
     "timestamp": "2026-12-27T21:07:23+00:00"
+  },
+  {
+    "video_id": "6BODwSY7zS8",
+    "title": "『ポップパップポルターズ』第12話(最終話)本編切り抜き動画①",
+    "link": "https://www.youtube.com/shorts/6BODwSY7zS8",
+    "kind": "short",
+    "tone": "minimal",
+    "announcement": "The final episode of Pop Pup Porters is here. Watch this brief clip of the Dancing Porters.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ポップパップポルターズ",
+      "#ショートアニメ",
+      "#ミニチュア",
+      "#コマ撮り"
+    ],
+    "timestamp": "2026-12-28T08:01:43+00:00"
+  },
+  {
+    "video_id": "c3-bKb9nQUY",
+    "title": "2027年1月新番《肌肉魔法使-MASHLE- 三魔對爭神覺者最終試驗篇》預告【Ani-One Asia】",
+    "link": "https://www.youtube.com/watch?v=c3-bKb9nQUY",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "THE MUSCLES ARE BACK! Mash Burnedead is crashing the final test and nothing is standing in his way. Prepare for the ultimate magical showdown starting January 10th! 💪⚡",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#肌肉魔法使",
+      "#MASHLE",
+      "#2027年一月新番",
+      "#AniOne",
+      "#動漫"
+    ],
+    "timestamp": "2026-12-28T08:01:46+00:00"
+  },
+  {
+    "video_id": "t1q3gXvZbNY",
+    "title": "《A Tale of the Secret Saint》#shorts",
+    "link": "https://www.youtube.com/shorts/t1q3gXvZbNY",
+    "kind": "short",
+    "tone": "cinematic",
+    "announcement": "A hidden grace stirs in the shadows of a world unseen. Witness the legend unfold in this brief glimpse before the premiere on October 3rd.",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ATaleOfTheSecretSaint",
+      "#Anime",
+      "#MuseAsia",
+      "#NewAnime"
+    ],
+    "timestamp": "2026-12-28T08:01:49+00:00"
   }
 ]
