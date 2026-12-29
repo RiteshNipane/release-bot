@@ -9327,5 +9327,62 @@
       "#NewEpisode"
     ],
     "timestamp": "2026-12-29T18:00:21+00:00"
+  },
+  {
+    "video_id": "sWIs5FExwLQ",
+    "title": "Mimi Got Surprise Lore in the Season Finale | Reborn as a Space Mercenary",
+    "link": "https://www.youtube.com/watch?v=sWIs5FExwLQ",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "THE SEASON FINALE IS HERE! Hiro scores a huge bonus and Mimi finally drops some massive surprise lore. You do not want to miss how this journey wraps up! 🚀",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RebornAsASpaceMercenary",
+      "#Anime",
+      "#Crunchyroll",
+      "#SeasonFinale"
+    ],
+    "timestamp": "2026-12-29T23:29:09+00:00"
+  },
+  {
+    "video_id": "OH1dbr9cWFc",
+    "title": "His Priorities Are Not Okay | Firefly Wedding",
+    "link": "https://www.youtube.com/shorts/OH1dbr9cWFc",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "His obsession is hitting dangerous new levels! Catch this quick look at the dark romance of Firefly Wedding. 💍",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#FireflyWedding",
+      "#Anime",
+      "#Crunchyroll",
+      "#Shorts"
+    ],
+    "timestamp": "2026-12-29T23:29:11+00:00"
+  },
+  {
+    "video_id": "mDueEzHf2Cw",
+    "title": "Ever See a Competitive Lie Off? | The Laid-Off Cheat-Granting Mage",
+    "link": "https://www.youtube.com/watch?v=mDueEzHf2Cw",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Think you've seen it all? Think again! Watch the ultimate competitive lie-off unfold in the brand new episode of The Laid-Off Cheat-Granting Mage. You do not want to miss this chaos! 🪄",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheLaidOffCheatGrantingMage",
+      "#Anime",
+      "#Crunchyroll",
+      "#NewEpisode"
+    ],
+    "timestamp": "2026-12-29T23:29:13+00:00"
   }
 ]
