@@ -10257,5 +10257,62 @@
       "#Shorts"
     ],
     "timestamp": "2026-12-31T15:50:09+00:00"
+  },
+  {
+    "video_id": "XezafI5zTeU",
+    "title": "Her Friends Bullied Her Into Having Fun | # I'm Looking For a Zombie",
+    "link": "https://www.youtube.com/watch?v=XezafI5zTeU",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Yu is questioning reality, but a beach ball just crashed the party! Don't miss the chaos in Episode 12 of I'm Looking For a Zombie. It's time to hit play! 🏖️",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ImLookingForAZombie",
+      "#Anime",
+      "#Crunchyroll",
+      "#NewEpisode"
+    ],
+    "timestamp": "2026-12-31T21:50:43+00:00"
+  },
+  {
+    "video_id": "SXbpuL4g1bQ",
+    "title": "Since When Can Zombies Cut Holes in Space?!",
+    "link": "https://www.youtube.com/shorts/SXbpuL4g1bQ",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "Zombies are ripping holes in space and it is absolute chaos! Catch this wild moment in The Vermilion Mask before it's gone. 🧟",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheVermilionMask",
+      "#Anime",
+      "#Crunchyroll",
+      "#Shorts"
+    ],
+    "timestamp": "2026-12-31T21:50:46+00:00"
+  },
+  {
+    "video_id": "69ySpyCD4Lk",
+    "title": "He's on His Knees for the Saint Now | A Tale of the Secret Saint",
+    "link": "https://www.youtube.com/watch?v=69ySpyCD4Lk",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Episode 13 is finally here and Fia is handing out reincarnations like candy! Witness the secret Saint's power in action right now. Don't blink! ⚔️",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#ATaleoftheSecretSaint",
+      "#Anime",
+      "#Crunchyroll",
+      "#Fia"
+    ],
+    "timestamp": "2026-12-31T21:50:48+00:00"
   }
 ]
