@@ -9839,5 +9839,43 @@
       "#Shorts"
     ],
     "timestamp": "2026-12-30T19:27:17+00:00"
+  },
+  {
+    "video_id": "UeUC_3Z3wEE",
+    "title": "What's She Blabbering On About? I'm Just Gonna Kill Her | The World's Strongest Witch",
+    "link": "https://www.youtube.com/watch?v=UeUC_3Z3wEE",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "Lorna has zero patience for this backstory! Catch all the chaos in Episode 10 of The World's Strongest Witch. It's go time! ⚡",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheWorldsStrongestWitch",
+      "#Anime",
+      "#Crunchyroll",
+      "#Lorna"
+    ],
+    "timestamp": "2026-12-31T00:38:09+00:00"
+  },
+  {
+    "video_id": "NlcUkoc43f8",
+    "title": "The Magic Knights vs Zagato | Magic Knight Rayearth",
+    "link": "https://www.youtube.com/watch?v=NlcUkoc43f8",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "THE SHOWDOWN IS HERE! Hikaru, Umi, and Fuu finally face off against Zagato to save Cefiro. Don't miss this epic battle! ⚔️",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#MagicKnightRayearth",
+      "#Anime",
+      "#Crunchyroll",
+      "#ClassicAnime"
+    ],
+    "timestamp": "2026-12-31T00:38:10+00:00"
   }
 ]
