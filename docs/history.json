@@ -10662,5 +10662,43 @@
       "#Anime"
     ],
     "timestamp": "2027-01-01T18:25:26+00:00"
+  },
+  {
+    "video_id": "AbUDYA3ynKY",
+    "title": "Space Has Worse Wi-Fi Than Your House",
+    "link": "https://www.youtube.com/shorts/AbUDYA3ynKY",
+    "kind": "short",
+    "tone": "hype",
+    "announcement": "Think your Wi-Fi is bad? Try fighting space pirates in a starship! Get the full anime experience in this quick watch. 🚀",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#RebornAsASpaceMercenary",
+      "#Anime",
+      "#Crunchyroll",
+      "#SpaceMercenary"
+    ],
+    "timestamp": "2027-01-01T23:59:12+00:00"
+  },
+  {
+    "video_id": "PZCZpZPuFto",
+    "title": "She Immediately Regretted Getting Reincarnated | The Final-Boss Prince",
+    "link": "https://www.youtube.com/watch?v=PZCZpZPuFto",
+    "kind": "video",
+    "tone": "hype",
+    "announcement": "She wanted a second chance, but she got a death sentence instead! Celine’s new life as a villainess is already going off the rails. Watch the chaotic start right now! 👑",
+    "platforms": [
+      "telegram"
+    ],
+    "ai_fallback": false,
+    "hashtags": [
+      "#TheFinalBossPrince",
+      "#Anime",
+      "#Crunchyroll",
+      "#Villainess"
+    ],
+    "timestamp": "2027-01-01T23:59:13+00:00"
   }
 ]
